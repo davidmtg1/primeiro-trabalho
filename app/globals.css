@@ -4,7 +4,7 @@
    Para mudar as CORES do site inteiro, altere só o bloco :root abaixo.
    O resto do arquivo está dividido por tela, na ordem:
    1. Base  2. Cabeçalho  3. Rodapé  4. Elementos comuns  5. Home
-   6. Mapa  7. Match  8. Missões  9. Celular (telas pequenas)
+   6. Mapa  7. Match  8. Missões  9. Currículo  10. Celular (telas pequenas)
    ===================================================================== */
 
 :root {
@@ -115,12 +115,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .destaque-todas { display: inline-block; margin-top: 16px; color: var(--amarelo); font-size: 0.8rem; text-transform: uppercase; }
 .destaque-todas:hover { text-decoration: underline; }
 
-/* ---------- 6. MAPA ---------- */
+/* ---------- 6. MAPA (imagem estática) ---------- */
 .mapa-moldura { width: 100%; max-width: 940px; background: var(--painel); border-radius: 48px; padding: 18px; }
-.mapa-moldura .leaflet-container { height: 400px; border-radius: 32px; z-index: 0; font-family: inherit; }
-.mapa-carregando { height: 400px; display: grid; place-items: center; color: var(--texto-suave); }
-.pino-mapa { background: none; border: none; }
-.popup-link { color: #b8860b; font-weight: 600; }
+.mapa-imagem { position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: 32px; overflow: hidden; background: #e9eef2; }
+.mapa-fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+/* pino: a ponta fica exatamente no ponto (left/top) definido em mapaX / mapaY */
+.mapa-pino { position: absolute; width: 30px; height: 30px; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+.mapa-lupa { position: absolute; top: 14px; left: 16px; color: #1d1d1d; }
+.mapa-controles { position: absolute; right: 14px; bottom: 14px; display: grid; gap: 6px; }
+.mapa-botao { width: 30px; height: 30px; display: grid; place-items: center; background: #fff; border: 2px solid #1d1d1d; border-radius: 6px; color: #1d1d1d; }
 
 /* ---------- 7. MATCH ---------- */
 .match-palco {
@@ -171,7 +174,34 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .caixa { width: 22px; height: 22px; border: 2px solid var(--amarelo); border-radius: 5px; display: inline-grid; place-items: center; color: #2b2b2b; }
 .caixa-marcada { background: var(--amarelo); }
 
-/* ---------- 9. CELULAR (telas pequenas) ---------- */
+/* ---------- 9. CURRÍCULO ---------- */
+.cv { width: 100%; max-width: 860px; background: var(--painel); border-radius: 20px; overflow: hidden; }
+.cv-topo { padding: 28px 32px; border-bottom: 2px solid var(--amarelo); }
+.cv-nome { color: var(--amarelo); font-size: 1.8rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.03em; }
+.cv-cargo { margin-top: 4px; font-size: 0.95rem; color: var(--texto-suave); }
+
+.cv-corpo { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.cv-lateral { background: var(--painel-claro); padding: 24px; display: grid; gap: 22px; align-content: start; }
+.cv-principal { padding: 24px 32px; display: grid; gap: 22px; align-content: start; }
+
+.cv-secao-titulo {
+  color: var(--amarelo); font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;
+  padding-bottom: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--linha);
+}
+.cv-texto { font-size: 0.82rem; color: var(--texto); }
+.cv-itens { display: grid; gap: 14px; }
+.cv-item-topo { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; }
+.cv-item-topo strong { font-weight: 500; }
+.cv-periodo { color: var(--texto-suave); font-size: 0.75rem; white-space: nowrap; }
+.cv-local { color: var(--amarelo); font-size: 0.78rem; margin: 2px 0 4px; }
+
+.cv-contatos { list-style: none; display: grid; gap: 10px; }
+.cv-contatos li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; word-break: break-word; }
+.cv-contatos svg { color: var(--amarelo); flex-shrink: 0; margin-top: 2px; }
+.cv-lista { list-style: none; display: grid; gap: 6px; font-size: 0.8rem; }
+.cv-lista li::before { content: "• "; color: var(--amarelo); }
+
+/* ---------- 10. CELULAR (telas pequenas) ---------- */
 @media (max-width: 820px) {
   .home-grade { grid-template-columns: 1fr; }
   .destaque-card { flex-direction: column; align-items: flex-start; }
@@ -185,8 +215,14 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   .cabecalho-titulo { font-size: 1.2rem; }
   .cabecalho { padding: 10px 14px; }
   .mapa-moldura { border-radius: 28px; padding: 12px; }
-  .mapa-moldura .leaflet-container { height: 340px; border-radius: 20px; }
+  .mapa-imagem { border-radius: 20px; }
   .missoes-painel { border-radius: 24px; padding: 14px; }
   .missoes-tabela th, .missoes-tabela td { padding: 10px 8px; }
   .coluna-status { width: 56px; }
+
+  /* Currículo: as duas colunas viram uma só */
+  .cv-corpo { grid-template-columns: 1fr; }
+  .cv-topo { padding: 20px; }
+  .cv-nome { font-size: 1.4rem; }
+  .cv-principal { padding: 20px; }
 }

@@ -4,8 +4,10 @@
 // Para adicionar, remover ou editar uma vaga, mexa SOMENTE neste arquivo.
 // Ela aparece automaticamente em: Mapa, Match e Home (se destaque: true).
 //
-// lat / lng = posição do pino no mapa (são coordenadas de exemplo em Natal/RN;
-// para achar a certa, clique com o botão direito no Google Maps e copie).
+// mapaX / mapaY = posição do pino sobre a imagem do mapa, em porcentagem:
+//   mapaX: 0 = bem à esquerda, 100 = bem à direita
+//   mapaY: 0 = bem no topo,    100 = bem embaixo
+// Mude esses números para mover o pino.
 // =====================================================================
 
 // Número mostrado no link "Ver todas as ... vagas" da home.
@@ -25,8 +27,8 @@ export const vagas = [
     beneficios: "Auxílio transporte, vale alimentação, planos Aluro e Claude.",
     tags: ["HTML", "CSS", "Figma"],
     destaque: false, // true = aparece em "Vagas em destaque" na home
-    lat: -5.8226,
-    lng: -35.2074,
+    mapaX: 40, // posição do pino no mapa: % a partir da esquerda (0 a 100)
+    mapaY: 58, // posição do pino no mapa: % a partir do topo (0 a 100)
   },
   {
     id: "frontend-inova-imd",
@@ -41,8 +43,8 @@ export const vagas = [
     beneficios: "Auxílio transporte e vale alimentação.",
     tags: ["React", "TypeScript", "Git"],
     destaque: true,
-    lat: -5.8397,
-    lng: -35.2007,
+    mapaX: 20,
+    mapaY: 35,
   },
   {
     id: "ux-ui-natal-tech-lab",
@@ -57,8 +59,8 @@ export const vagas = [
     beneficios: "Auxílio internet e horário flexível.",
     tags: ["Figma", "Wireframes", "Prototipagem"],
     destaque: true,
-    lat: -5.8112,
-    lng: -35.2231,
+    mapaX: 62,
+    mapaY: 24,
   },
   {
     id: "suporte-ti-smart-solutions",
@@ -73,8 +75,8 @@ export const vagas = [
     beneficios: "Auxílio transporte, vale alimentação.",
     tags: ["Redes", "Hardware", "Linux"],
     destaque: true,
-    lat: -5.8419,
-    lng: -35.2152,
+    mapaX: 72,
+    mapaY: 70,
   },
   {
     id: "dados-vertice",
@@ -89,8 +91,8 @@ export const vagas = [
     beneficios: "Vale alimentação e plano de saúde.",
     tags: ["Python", "SQL"],
     destaque: false,
-    lat: -5.8702,
-    lng: -35.1951,
+    mapaX: 52,
+    mapaY: 82,
   },
   {
     id: "backend-pontanegra",
@@ -105,8 +107,8 @@ export const vagas = [
     beneficios: "Auxílio transporte, vale alimentação.",
     tags: ["Node.js", "API"],
     destaque: false,
-    lat: -5.8795,
-    lng: -35.1768,
+    mapaX: 83,
+    mapaY: 40,
   },
   {
     id: "qa-tirol",
@@ -121,8 +123,8 @@ export const vagas = [
     beneficios: "Auxílio internet.",
     tags: ["Testes", "Lógica"],
     destaque: false,
-    lat: -5.7967,
-    lng: -35.2056,
+    mapaX: 30,
+    mapaY: 80,
   },
   {
     id: "social-midia-alecrim",
@@ -137,7 +139,7 @@ export const vagas = [
     beneficios: "Vale transporte.",
     tags: ["Canva", "Redes sociais"],
     destaque: false,
-    lat: -5.8089,
-    lng: -35.2189,
+    mapaX: 12,
+    mapaY: 62,
   },
 ];
