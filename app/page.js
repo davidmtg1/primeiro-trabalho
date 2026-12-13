@@ -4,13 +4,14 @@
 // Para mudar os itens do menu, edite a lista MENU logo abaixo.
 // =====================================================================
 import Link from "next/link";
-import { Flame, FileText, ListChecks, MapPin } from "lucide-react";
+import { FileText, Flame, Heart, ListChecks, MapPin } from "lucide-react";
 import { TOTAL_VAGAS_DISPONIVEIS, vagas } from "@/data/vagas";
 
 // Itens do "Menu principal". "href" é a tela que cada um abre.
+// (O Match de vagas é aberto pelos botões "Ver vaga" das vagas em destaque.)
 const MENU = [
   { titulo: "Mapa de vagas", sub: "Visualizar no mapa", href: "/mapa", Icone: MapPin },
-  { titulo: "Match de vagas", sub: "Swipe estilo Tinder", href: "/match", Icone: Flame },
+  { titulo: "Vagas de interesse", sub: "As vagas que você curtiu", href: "/interesses", Icone: Heart },
   { titulo: "Checklist de missões", sub: "Sua preparação", href: "/missoes", Icone: ListChecks },
   { titulo: "Gerador de currículo", sub: "Monte seu CV", href: "/curriculo", Icone: FileText },
 ];

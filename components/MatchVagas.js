@@ -5,11 +5,13 @@
 // - Arraste o cartão para a DIREITA (interesse) ou ESQUERDA (descarte)
 // - Ou use os botões X e ✓ dos lados
 // - As setas de baixo só navegam entre as vagas, sem decidir nada
+// - O que você marca fica salvo e aparece em "Vagas de interesse"
 // =====================================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { vagas } from "@/data/vagas";
+import { lerDecisoes, salvarDecisoes } from "@/lib/decisoes";
 
 // Quantos pixels arrastar para contar como decisão.
 const DISTANCIA_PARA_DECIDIR = 110;
@@ -20,12 +22,19 @@ export default function MatchVagas() {
   const [inicioArraste, setInicioArraste] = useState(null); // posição X onde começou o arraste
   const [deslocamento, setDeslocamento] = useState(0); // quanto o cartão já andou
 
+  // Ao abrir a tela, recupera o que a pessoa já tinha marcado antes.
+  useEffect(() => {
+    setDecisoes(lerDecisoes());
+  }, []);
+
   const vaga = vagas[indice]; // fica undefined quando as vagas acabam
   const totalInteresse = Object.values(decisoes).filter((d) => d === "interesse").length;
 
-  // Marca a vaga atual e passa para a próxima.
+  // Marca a vaga atual, salva no navegador e passa para a próxima.
   function decidir(tipo) {
-    setDecisoes((antes) => ({ ...antes, [vaga.id]: tipo }));
+    const novasDecisoes = { ...decisoes, [vaga.id]: tipo };
+    setDecisoes(novasDecisoes);
+    salvarDecisoes(novasDecisoes);
     setIndice((i) => i + 1);
   }
 
@@ -53,17 +62,12 @@ export default function MatchVagas() {
           Marcou interesse em {totalInteresse} de {vagas.length}.
         </p>
         <div className="match-fim-acoes">
-          <button
-            className="botao-amarelo"
-            onClick={() => {
-              setIndice(0);
-              setDecisoes({});
-            }}
-          >
+          {/* Volta para a primeira vaga (as suas escolhas continuam salvas) */}
+          <button className="botao-amarelo" onClick={() => setIndice(0)}>
             Ver de novo
           </button>
-          <Link className="botao-contorno" href="/mapa">
-            Abrir mapa de vagas
+          <Link className="botao-contorno" href="/interesses">
+            Ver vagas de interesse
           </Link>
         </div>
       </div>
@@ -128,6 +132,9 @@ export default function MatchVagas() {
         <p className="vaga-texto">{vaga.sobre}</p>
         <h3 className="vaga-rotulo">Benefícios/Auxílios</h3>
         <p className="vaga-texto">{vaga.beneficios}</p>
+        <h3 className="vaga-rotulo">Contato da empresa</h3> {/* NOVO */}
+        <p className="vaga-texto">E-mail: {vaga.email}</p> {/* NOVO */}
+        <p className="vaga-texto">Celular: {vaga.telefone}</p> {/* NOVO */}
 
         {/* Setas para navegar sem decidir */}
         <div className="vaga-navegacao" onPointerDown={(e) => e.stopPropagation()}>
