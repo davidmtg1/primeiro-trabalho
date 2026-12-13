@@ -94,7 +94,7 @@ export default function Home() {
 
           {/* Leva para o Match, onde dá para ver as vagas uma a uma */}
           <Link href="/match" className="destaque-todas">
-            Ver todas as {TOTAL_VAGAS_DISPONIVEIS} vagas disponíveis →
+            Ver todas as vagas disponíveis →
           </Link>
         </div>
       </div>
